@@ -1,0 +1,34 @@
+# Merge this file into the Codex project configuration for FewaFlow.
+# It uses documented Codex lifecycle hooks, not an implementation-specific
+# transcript format. `fw` must be on PATH (the standard FewaFlow install).
+
+[[hooks.SessionStart]]
+matcher = "startup|resume|clear|compact"
+
+[[hooks.SessionStart.hooks]]
+type = "command"
+command = "fw hook codex-start"
+timeout = 10
+
+[[hooks.UserPromptSubmit]]
+
+[[hooks.UserPromptSubmit.hooks]]
+type = "command"
+command = "fw hook codex-prompt"
+timeout = 5
+
+[[hooks.PostToolUse]]
+matcher = ""
+
+[[hooks.PostToolUse.hooks]]
+type = "command"
+command = "fw hook codex-heartbeat"
+timeout = 3
+
+[[hooks.SessionEnd]]
+matcher = "other"
+
+[[hooks.SessionEnd.hooks]]
+type = "command"
+command = "fw hook session-end"
+timeout = 1

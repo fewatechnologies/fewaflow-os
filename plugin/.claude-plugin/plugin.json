@@ -1,0 +1,6 @@
+{
+  "name": "fewaflow",
+  "version": "0.1.1",
+  "description": "FewaFlow OS — the orchestration control plane. Auto-registers every chat session with the always-on daemon, applies safety-net gates (shadow mode), and drives the task board at http://nexus.local.",
+  "author": { "name": "Fewa Technologies" }
+}

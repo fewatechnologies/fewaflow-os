@@ -1,0 +1,20 @@
+[Unit]
+Description=FewaFlow OS control plane (fw serve)
+Documentation=http://nexus.local
+# Restart=always is NOT "always" by systemd default: StartLimitBurst=5 within
+# StartLimitIntervalSec drops the unit into `failed` permanently. Retry forever.
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/fw serve
+Restart=always
+RestartSec=2s
+# Kill an agent before the control plane when memory is tight.
+OOMScoreAdjust=-500
+Environment=GOMEMLIMIT=512MiB
+MemoryMax=1G
+Nice=5
+
+[Install]
+WantedBy=default.target
